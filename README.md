@@ -7,6 +7,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![API](https://img.shields.io/badge/API-REST-555555)
 ![Versão](https://img.shields.io/badge/Version-0.5.1-555555)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 O **Elo** é um serviço backend projetado para intermediar a comunicação entre fontes de dados comerciais e aplicações consumidoras.
 
@@ -244,3 +245,8 @@ O catálogo padrão contempla dados sintéticos e uma loja autorizada. A comunic
 ## Contribuição
 
 O [guia de contribuição](CONTRIBUINDO.md) apresenta as convenções de desenvolvimento, versionamento, testes e revisão.
+
+## Licença
+
+Este projeto está licenciado sob a licença MIT.
+Consulte o arquivo [LICENSE](LICENSE) para mais informações.
