@@ -1,0 +1,107 @@
+name: elo
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: elo
+      POSTGRES_USER: elo
+      POSTGRES_PASSWORD: ${ELO_DB_PASSWORD:?Configure ELO_DB_PASSWORD no arquivo .env}
+    volumes:
+      - elo_demo_pgdata:/var/lib/postgresql/data
+    networks:
+      - elo_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  coletor:
+    build: .
+    environment:
+      ELO_DATABASE_URL: postgresql://elo:${ELO_DB_PASSWORD:?Configure ELO_DB_PASSWORD no arquivo .env}@postgres:5432/elo
+      ELO_LOJA: ${ELO_LOJA:-1}
+      SYNC_API_KEY: ${SYNC_API_KEY:?Configure SYNC_API_KEY no arquivo .env}
+      SYNC_INTERVAL_SECONDS: ${SYNC_INTERVAL_SECONDS:-300}
+      SYNC_MAX_EANS: ${SYNC_MAX_EANS:-10000}
+      SYNC_ENABLE_SCHEDULED: ${SYNC_ENABLE_SCHEDULED:-false}
+      SYNC_RUN_ON_START: ${SYNC_RUN_ON_START:-false}
+      SYNC_PORT: ${SYNC_PORT:-9071}
+      SYNC_HOST: 0.0.0.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SYNC_PORT:-9071}:${SYNC_PORT:-9071}"
+    networks:
+      - elo_internal
+      - elo_api_local
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${SYNC_PORT:-9071}/health',timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  postgres-test:
+    image: postgres:17-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: elo_test
+      POSTGRES_USER: elo_test
+      POSTGRES_PASSWORD: ${ELO_TEST_DB_PASSWORD:-}
+    tmpfs:
+      - /var/lib/postgresql/data:size=256m
+    networks:
+      - elo_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
+    restart: "no"
+
+  testes:
+    build: .
+    profiles: ["test"]
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    environment:
+      ELO_TEST_DATABASE_URL: postgresql://elo_test:${ELO_TEST_DB_PASSWORD:-}@postgres-test:5432/elo_test
+    networks:
+      - elo_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"]
+    restart: "no"
+
+volumes:
+  elo_demo_pgdata:
+
+networks:
+  elo_internal:
+    internal: true
+  elo_api_local:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

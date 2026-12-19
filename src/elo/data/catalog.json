@@ -1,0 +1,9 @@
+{
+  "0000000042001": {"label": "Cartela de luas de papel", "unit_price": "12.40"},
+  "0000000042002": {"label": "Marcador de constelações", "unit_price": "3.07"},
+  "0000000042003": {"label": "Molde de nuvem retirado", "unit_price": null},
+  "0000000042091": {"label": "Amostra com preço inválido", "unit_price": "-1.00"},
+  "0000000042092": {"conflict": true},
+  "0000000042093": {"label": "Cartela de teste intermitente", "unit_price": "2.90", "failures": [429, 503]},
+  "0000000042094": {"unavailable": true}
+}

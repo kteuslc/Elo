@@ -1,0 +1,123 @@
+{
+  "consulta_disco": {
+    "status": "OK",
+    "loja": 71,
+    "consultado_em": "2032-12-01T09:20:00+00:00",
+    "alterado": true,
+    "produto": {
+      "ean": "0000000000104",
+      "descricao": "Disco de ensaio violeta",
+      "loja": 71,
+      "ativo": true,
+      "preco": "7.35",
+      "promocao": null,
+      "pack_virtual": {
+        "ativo": true,
+        "inicio": "2032-12-01",
+        "fim": "2032-12-31",
+        "faixas": [
+          {
+            "quantidade_minima": 12,
+            "quantidade_maxima": 999999,
+            "preco_unitario": "6.15",
+            "preco_total_minimo": "73.80"
+          }
+        ]
+      },
+      "pack_vigencia": {
+        "situacao": "VIGENTE",
+        "data_referencia": "2032-12-01",
+        "fuso_horario": "America/Sao_Paulo"
+      }
+    },
+    "origem": "Simulada"
+  },
+  "produtos_disco": {
+    "loja": 71,
+    "apos_ean": "",
+    "proximo_ean": "0000000000104",
+    "tem_mais": false,
+    "produtos": [
+      {
+        "ean": "0000000000104",
+        "descricao": "Disco de ensaio violeta",
+        "loja": 71,
+        "ativo": true,
+        "preco": "7.35",
+        "promocao": null,
+        "pack_virtual": {
+          "ativo": true,
+          "inicio": "2032-12-01",
+          "fim": "2032-12-31",
+          "faixas": [
+            {
+              "quantidade_minima": 12,
+              "quantidade_maxima": 999999,
+              "preco_unitario": "6.15",
+              "preco_total_minimo": "73.80"
+            }
+          ]
+        },
+        "pack_vigencia": {
+          "situacao": "VIGENTE",
+          "data_referencia": "2032-12-01",
+          "fuso_horario": "America/Sao_Paulo"
+        },
+        "last_change_at": "2032-12-01T09:20:00+00:00",
+        "last_checked_at": "2032-12-01T09:20:00+00:00"
+      }
+    ]
+  },
+  "historico_disco": {
+    "loja": 71,
+    "cursor_anterior": 0,
+    "proximo_cursor": 1,
+    "ultima_versao": 1,
+    "tem_mais": false,
+    "alteracoes": [
+      {
+        "id_alteracao": 1,
+        "tipo": "UPSERT",
+        "dados": {
+          "ean": "0000000000104",
+          "descricao": "Disco de ensaio violeta",
+          "loja": 71,
+          "ativo": true,
+          "preco": "7.35",
+          "promocao": null,
+          "pack_virtual": {
+            "ativo": true,
+            "inicio": "2032-12-01",
+            "fim": "2032-12-31",
+            "faixas": [
+              {
+                "quantidade_minima": 12,
+                "quantidade_maxima": 999999,
+                "preco_unitario": "6.15",
+                "preco_total_minimo": "73.80"
+              }
+            ]
+          }
+        },
+        "registrado_em": "2032-12-01T09:20:00+00:00"
+      }
+    ]
+  },
+  "produto_sem_pack": {
+    "ean": "0000000000103",
+    "descricao": "Placa de ensaio verde",
+    "loja": 71,
+    "ativo": true,
+    "preco": "18.35",
+    "promocao": null,
+    "pack_virtual": null,
+    "pack_vigencia": null
+  },
+  "erro_409": {
+    "status": "ERRO",
+    "codigo": "CONDICAO_COMERCIAL_AMBIGUA",
+    "mensagem": "Condição comercial não homologada ou ambígua",
+    "erro": "Condição comercial não homologada ou ambígua",
+    "status_origem": 409
+  }
+}

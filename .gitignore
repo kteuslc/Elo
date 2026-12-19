@@ -1,0 +1,62 @@
+# Configuracoes e credenciais locais
+.env
+.env.*
+!.env.example
+config/*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Bancos de dados
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Backups e arquivos de distribuicao
+backups/
+*.dump
+*.zip
+*.tar
+*.tar.gz
+*.bak
+
+# Logs e arquivos temporarios
+logs/
+*.log
+*.tmp
+
+# IDEs e editores
+.idea/
+.vscode/
+
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Relatorios locais de seguranca
+.gitleaks/
+gitleaks-report.*
+gitleaks-*.json
+gitleaks-*.sarif
+
+# Materiais locais de acesso e exportacoes
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
